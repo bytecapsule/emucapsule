@@ -1,0 +1,19 @@
+# Scenario: multi-collection membership / ignore-file / regex / URI entries
+collection: Platform A
+extensions: rom
+ignore-file: buggy.rom
+
+collection: Platform B
+files:
+  chosen.rom
+  subdir/nested.rom
+regex: special-\d+
+
+game: Dual Membership Game
+file: chosen.rom
+
+game: Regex Game
+file: special-7.rom
+
+game: Virtual Game
+file: virtual:test:1

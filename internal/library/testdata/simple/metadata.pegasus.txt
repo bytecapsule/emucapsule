@@ -1,0 +1,8 @@
+# Scenario: adoption via extensions + explicit game declaration
+collection: Test Platform
+shortname: testplat
+extensions: ext1, ext2
+launch: echo {file.path}
+
+game: Stardust Tale
+file: stardust.ext1

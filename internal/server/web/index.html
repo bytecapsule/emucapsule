@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmuCapsule</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-nav">
+    <span class="app-brand">Emu<span class="app-brand-dim">Capsule</span></span>
+    <div class="view-tabs" id="viewTabs">
+      <button class="view-tab active" data-view="library">游戏</button>
+      <button class="view-tab" data-view="favorites">收藏</button>
+      <button class="view-tab" data-view="history">历史</button>
+    </div>
+    <span class="nav-status" id="libStatus">加载中…</span>
+    <input id="search" class="nav-search" placeholder="搜索标题 / 标签 / 开发商…">
+    <div class="nav-right">
+      <button id="langBtn" class="nav-btn nav-lang" title="切换界面语言">English</button>
+      <button id="guideBtn" class="nav-btn">指南</button>
+      <button id="settingsBtn" class="nav-btn">设置</button>
+      <button id="scanBtn" class="nav-btn" title="重新扫描游戏目录">重新扫描</button>
+    </div>
+  </header>
+  <nav id="platforms" class="platform-rail"></nav>
+  <main class="app-main">
+    <div class="app-content">
+      <section id="grid" class="game-grid"></section>
+      <section id="historyView" class="hidden"></section>
+    </div>
+  </main>
+</div>
+
+<aside id="detail" class="hidden"></aside>
+<footer id="running-bar"></footer>
+
+<div id="guideModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-panel modal-wide">
+    <div class="modal-head">
+      <h2 id="guideTitle">指南</h2>
+      <button class="close" data-close="guideModal">✕</button>
+    </div>
+    <div class="modal-tabs" id="guideTabs"></div>
+    <div class="modal-body" id="guideBody"></div>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="settingsTitle">设置</h2>
+      <button class="close" data-close="settingsModal">✕</button>
+    </div>
+    <div class="modal-body" id="settingsBody"></div>
+  </div>
+</div>
+
+<script src="guide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

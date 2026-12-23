@@ -1,0 +1,35 @@
+{
+  "platformCores": {
+    "nes":          { "core": "nestopia_ue", "alts": ["fceumm"], "note": "保真可选 mesen" },
+    "snes":         { "core": "snes9x", "alts": ["bsnes"] },
+    "gb":           { "core": "gambatte", "alts": ["sameboy"] },
+    "gbc":          { "core": "gambatte", "alts": ["sameboy"] },
+    "gba":          { "core": "mgba" },
+    "megadrive":    { "core": "genesis_plus_gx" },
+    "genesis":      { "core": "genesis_plus_gx" },
+    "mastersystem": { "core": "genesis_plus_gx" },
+    "gamegear":     { "core": "genesis_plus_gx" },
+    "segacd":       { "core": "genesis_plus_gx" },
+    "sega32x":      { "core": "picodrive" },
+    "pcengine":     { "core": "beetle_pce_fast" },
+    "psx":          { "core": "swanstation", "alts": ["beetle_psx_hw", "pcsx_rearmed"] },
+    "n64":          { "core": "mupen64plus_next" },
+    "psp":          { "core": "PPSSPP" },
+    "dreamcast":    { "core": "flycast" },
+    "nds":          { "core": "melonds", "alts": ["desmume"] },
+    "arcade":       { "core": "fbneo", "alts": ["mame2003_plus"] },
+    "fba":          { "core": "fbneo", "alts": ["mame2003_plus"] },
+    "mame":         { "core": "mame2003_plus", "alts": ["fbneo"] },
+    "3do":          { "core": "opera" },
+    "atari2600":    { "core": "stella" }
+  },
+  "standalone": {
+    "ps2":     "PCSX2（无可用 libretro core）",
+    "gc":      "Dolphin 独立版（libretro core 存在但较重）",
+    "wii":     "Dolphin 独立版",
+    "saturn":  "Mednafen / YabaSanshiro2",
+    "3ds":     "Citra 系独立版（如 Azahar）",
+    "xbox":    "xemu",
+    "switch":  "独立模拟器（无 libretro core）"
+  }
+}

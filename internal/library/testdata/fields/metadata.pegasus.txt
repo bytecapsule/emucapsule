@@ -1,0 +1,33 @@
+# Scenario: every field + multi-line text + extensions + explicit assets
+collection: Field Platform
+extensions: rom
+launch: echo {file.path}
+
+game: Fully Declared Game
+file: full.rom
+developer: Moonlight Studio
+developer: Ah Ke
+publisher: Charlie Games
+genre: RPG
+genre: Cozy
+tags:
+  pixel
+  single-player
+players: 1-4
+release: 2024-05-20
+rating: 92%
+slug: Stardust-Tale
+sorttitle: Xingchen
+summary: One-line summary.
+description: First paragraph.
+  .
+  Second paragraph\nwith a break.
+launch: echo {file.basename}
+workdir: .
+x-source: ScreenScraper
+x-controls:
+  D-pad=move
+  Z=confirm
+
+assets.screenshot: shots/s1.png
+assets.logo: https://example.com/logo.png

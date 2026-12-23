@@ -1,0 +1,6 @@
+# Scenario: a declared file that does not exist → flagged missing, not dropped
+collection: Missing Platform
+extensions: rom
+
+game: Ghost Game
+file: ghost.rom

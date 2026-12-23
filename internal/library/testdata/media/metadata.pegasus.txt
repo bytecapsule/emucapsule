@@ -1,0 +1,7 @@
+# Scenario: assets attached via the media directory convention
+collection: Media Platform
+extensions: rom
+launch: echo {file.path}
+
+game: Media Game
+file: mgame.rom
