@@ -1,0 +1,123 @@
+# ============================================================================
+#  Pegasus「游戏自我声明」元数据 · 完整样例
+# ----------------------------------------------------------------------------
+#  文件名规则: metadata.pegasus.txt（兼容 metadata.txt）
+#             也可命名为 *.metadata.pegasus.txt，把元数据拆成多个文件
+#  摆放位置:   任意"游戏目录"下（元数据跟游戏放在一起）；
+#             或集中放在 <config 目录>/metafiles/
+#  语法反向自: src/backend/parsers/MetaFile.cpp
+#  语义反向自: src/backend/providers/pegasus_metadata/PegasusMetadata.cpp
+#  格式指南:    docs/library-integration.md（应用内"指南"弹窗同源）
+#  注: 文件/图片路径均为演示占位；本文件逐条语法都可在源码测试用例中找到对应。
+# ============================================================================
+
+
+# ────────────────────────────────────────────────────────────────
+# 1) Collection：集合声明（建议写在文件最前）
+#    之后的每个条目都归属于「最近一次声明的 collection 或 game」
+# ────────────────────────────────────────────────────────────────
+
+collection: Charlie 的独立游戏收藏
+shortname: charlie-indie          # 短名（主题用它匹配平台 logo/机台图等资源）
+sortby: Charlie Games             # 排序别名（名称含罗马数字/特殊符号时有用）
+extensions: pck, zip              # 逗号分隔；递归收集本目录(含子目录)中的匹配文件
+launch: '{file.path}'             # 集合级公共启动命令（游戏可用自己的 launch 覆盖）
+workdir: ./bin                    # 启动工作目录（默认 = 游戏文件所在目录）
+summary: 收录 Charlie 收藏的独立游戏。
+description: 集合长描述。缩进续行会拼回一段，多写几行也没问题，
+  拼按时行与行之间以空格连接。
+  .
+  缩进中单独一个"."的行代表段落分隔（空行）；
+  文本内手动断行写作\n（转义），写\\n则输出字面的\n。
+
+# 文件过滤器 —— include 与 exclude 一对；ignore- 命中即排除，优先于 include
+ignore-extension: tmp, bak        # 排除指定扩展名
+ignore-file: buggy_build.pck      # 排除单个文件（相对/绝对路径均可，不需要引号）
+ignore-regex: \.old$              # 排除相对路径匹配此正则的文件
+
+# directory: ../more_games        # 引用本 metadata 之外的游戏目录（目录须真实存在）
+# regex: \d+-in-1                 # 也可用正则圈定文件；三种 include 方式可叠加
+
+
+# ────────────────────────────────────────────────────────────────
+# 2) Game：游戏声明（名字 / 简介 / 属性 / 启动方式）
+# ────────────────────────────────────────────────────────────────
+
+game: 星尘物语
+file: games/stardust_tale.pck     # 相对本文件路径；多磁盘就再写一行 file:
+developer: 月光工作室
+developers:                       # 列表字段：缩进续行 = 多个值
+  阿壳
+  阿壳的猫
+publisher: Charlie Games
+genre: 角色扮演
+genre: 治愈系                     # 列表字段重复出现 = 追加
+tags:                             # 注意: genre/tag 按行取值，不做逗号切分
+  像素
+  单人
+players: 1-4                      # 单数字或区间，实际取较大值
+release: 2024-05-20               # YYYY 或 YYYY-MM 或 YYYY-MM-DD，缺失部分可省
+rating: 92%                       # 百分比(0-100%)或 0~1 小数(如 0.92)
+slug: stardust-tale               # 稳定 ID：游玩时长统计用它代替文件路径
+sorttitle: Xingchen Wuyu          # 排序别名（sortby/sorttitle/sort_title 等 9 种写法都认）
+
+summary: 一句话简介：一个关于捡星星的治愈小品。
+description: 长简介第一段。
+  .
+  长简介第二段，含\n手动断行的效果。
+
+launch: '{file.basename}' --fullscreen   # 游戏级启动命令，覆盖集合级的
+workdir: games
+
+
+# ────────────────────────────────────────────────────────────────
+# 3) 资产：显式声明（路径相对本文件；或 http(s) 链接）
+#    写法是 assets.<类型>: 值；同类重复出现 = 追加（可放多张截图）
+# ────────────────────────────────────────────────────────────────
+
+assets.boxfront: art/stardust/cover.png
+assets.logo: https://example.com/stardust/logo.png
+assets.screenshot: art/stardust/shot1.png
+assets.screenshot: art/stardust/shot2.png
+assets.video: art/stardust/trailer.mp4
+assets.background: art/stardust/bg.png
+
+
+# ────────────────────────────────────────────────────────────────
+# 4) 扩展字段：x- 前缀（Pegasus 预留的正式扩展通道）
+#    键名去掉 x- 后存入 extraMap（值为行列表），原样透传给数据模型，
+#    供主题和第三方工具（如刮削器）读取；不会触发"未知字段"警告。
+# ────────────────────────────────────────────────────────────────
+
+x-source: ScreenScraper
+x-scrape-id: 4149
+x-controls:                       # ◆ 借鉴建议字段：键位说明（非 Pegasus 原生字段）
+  方向键=移动
+  Z=确认 / X=取消
+  Esc=菜单
+
+
+# ────────────────────────────────────────────────────────────────
+# 5) 多文件游戏 + 虚拟(URI)条目
+# ────────────────────────────────────────────────────────────────
+
+game: 长夜灯（多文件）
+files:                            # 同一游戏挂多个文件，启动时让用户选择
+  games/long_night/disc1.pck
+  games/long_night/disc2.pck
+
+game: 我的网页小游戏（虚拟条目）
+file: virtual:itchio:12345        # URI 形式：游戏本体不是本地文件
+description: 适用于 Steam / Android 应用 / 网页等非文件条目。
+
+
+# ────────────────────────────────────────────────────────────────
+# 6) 归属规则的两种形态（源码: PegasusMetadata.cpp apply_entry）
+#    ① game: 挂到「此前已声明的所有 collection」—— 先写两个集合再写 game，
+#       该游戏就同时属于这两个集合；
+#    ② 文件开头先写 game（此时还没有集合），则由之后集合的文件过滤器
+#       （extensions/files/regex）在过滤阶段兜底收养。
+# ────────────────────────────────────────────────────────────────
+
+game: 未分类小游戏                # 此时上面两个集合都已声明 → 自动同时挂入两者
+file: loose_game.pck
