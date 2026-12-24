@@ -49,6 +49,21 @@ make test           # backend tests
 make smoke          # UI render-path smoke test (node)
 ```
 
+## The RetroArch runtime
+
+RetroArch is the default runtime — one binary plus the cores your library
+needs, and the keyboard (arrows + Z/X) works out of the box:
+
+```bash
+brew install --cask retroarch                     # macOS
+winget install -e --id Libretro.RetroArch         # Windows
+emucapsule setup                                  # download needed cores
+emucapsule doctor                                 # verify
+```
+
+Full guide — per-OS channels, BIOS placement, standalone emulators, bindings:
+[docs/runtime-setup.md](docs/runtime-setup.md) · [中文](docs/runtime-setup-CN.md)
+
 ## Getting started
 
 ```bash

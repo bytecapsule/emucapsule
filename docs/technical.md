@@ -76,6 +76,9 @@ Whitelists: images png/jpg/webp/apng, video webm/mp4/avi, audio mp3/ogg/wav.
 
 ## 5. Runtime strategy
 
+Step-by-step installation (per-OS channels, core downloads, BIOS placement):
+[runtime-setup.md](runtime-setup.md) / [runtime-setup-CN.md](runtime-setup-CN.md).
+
 RetroArch is the **default runtime** (not an exclusive one):
 
 - One binary + a handful of cores covers ~90% of platforms; `setup` downloads

@@ -37,6 +37,20 @@ make test           # 后端测试
 make smoke          # UI 渲染路径冒烟（node）
 ```
 
+## RetroArch 运行时
+
+RetroArch 是默认运行时——一个主程序 + 库需要的 core，键盘（方向键 + Z/X）开箱即玩：
+
+```bash
+brew install --cask retroarch                     # macOS
+winget install -e --id Libretro.RetroArch         # Windows
+emucapsule setup                                  # 下载库需要的 core
+emucapsule doctor                                 # 验收
+```
+
+完整指南——各系统安装渠道、BIOS 摆放、独立模拟器、绑定：
+[docs/runtime-setup-CN.md](docs/runtime-setup-CN.md) · [English](docs/runtime-setup.md)
+
 ## 开始使用
 
 ```bash

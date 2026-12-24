@@ -68,6 +68,29 @@ window.EC_GUIDE = {
 <p>启动命令写在声明文件里（<code>launch:</code> + <code>{file.path}</code> 占位符），启动器本身不认识任何模拟器。RetroArch 缺省自带键盘映射（方向键 + Z/X），装好即玩。</p>`,
     },
     {
+      id: "runtime", title: "运行时安装",
+      html: `
+<p>RetroArch 是默认运行时：一个主程序 + 按需 core 覆盖约 90% 平台，键盘（方向键 + Z/X）开箱即玩，无需任何配置。</p>
+<table class="cheat">
+<tr><th>系统</th><th>安装命令</th></tr>
+<tr><td>macOS</td><td><code>brew install --cask retroarch</code></td></tr>
+<tr><td>Windows</td><td><code>winget install -e --id Libretro.RetroArch</code></td></tr>
+<tr><td>Linux</td><td><code>flatpak install flathub org.libretro.RetroArch</code></td></tr>
+</table>
+<p>然后一条命令下载"你的库用得到的"core（官方 buildbot 源，与 RA 内置更新器同源；已装的自动跳过）：</p>
+<div class="ai-block"><div class="ai-head">安装 + 验证 <button class="nav-btn" data-copy="promptRuntime">复制脚本</button></div>
+<pre id="promptRuntime"># 1) 安装 RetroArch（按系统二选一）
+brew install --cask retroarch                 # macOS
+winget install -e --id Libretro.RetroArch     # Windows
+# 2) 下载库需要的 core（只下差集）
+emucapsule setup
+# 3) 验收
+emucapsule doctor</pre></div>
+<p>PS2 / GC / Wii / Saturn / 3DS / Xbox / Switch 需要独立模拟器（PCSX2、Dolphin 等）；
+PSX / DC / Sega CD 等需要 BIOS 文件，放入 RA 的 <code>system/</code> 目录——
+EmuCapsule 不打包也不代下载。完整指南：<code>docs/runtime-setup-CN.md</code>。</p>`,
+    },
+    {
       id: "meta", title: "元数据速查",
       html: `
 <table class="cheat">
@@ -149,6 +172,29 @@ window.EC_GUIDE = {
   <li><code>serve</code> opens the UI — click a cover to launch.</li>
 </ol>
 <p>Launch commands live in the declaration files (<code>launch:</code> + <code>{file.path}</code> placeholders); the launcher itself knows nothing about emulators. RetroArch ships default keyboard mappings (arrows + Z/X) — playable out of the box.</p>`,
+    },
+    {
+      id: "runtime", title: "Runtime setup",
+      html: `
+<p>RetroArch is the default runtime: one binary + on-demand cores covers ~90% of platforms, and the keyboard (arrows + Z/X) works out of the box.</p>
+<table class="cheat">
+<tr><th>OS</th><th>Install command</th></tr>
+<tr><td>macOS</td><td><code>brew install --cask retroarch</code></td></tr>
+<tr><td>Windows</td><td><code>winget install -e --id Libretro.RetroArch</code></td></tr>
+<tr><td>Linux</td><td><code>flatpak install flathub org.libretro.RetroArch</code></td></tr>
+</table>
+<p>Then one command downloads the cores your library needs (official buildbot source, same as RA's own updater; installed ones are skipped):</p>
+<div class="ai-block"><div class="ai-head">Install + verify <button class="nav-btn" data-copy="promptRuntime">Copy script</button></div>
+<pre id="promptRuntime"># 1) Install RetroArch (pick one for your OS)
+brew install --cask retroarch                 # macOS
+winget install -e --id Libretro.RetroArch     # Windows
+# 2) Download the cores your library needs (only the difference)
+emucapsule setup
+# 3) Verify
+emucapsule doctor</pre></div>
+<p>PS2 / GC / Wii / Saturn / 3DS / Xbox / Switch need standalone emulators (PCSX2, Dolphin, ...);
+PSX / DC / Sega CD need BIOS files placed in RA's <code>system/</code> directory —
+EmuCapsule never bundles or proxies them. Full guide: <code>docs/runtime-setup.md</code>.</p>`,
     },
     {
       id: "meta", title: "Metadata cheat sheet",
